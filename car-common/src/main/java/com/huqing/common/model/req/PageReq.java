@@ -12,8 +12,8 @@ import lombok.Data;
 @Data
 public class PageReq {
 
-    @Schema(name = "pageNo", description = "当前页码")
-    private Integer pageNo;
+    @Schema(name = "pageIndex", description = "当前页码")
+    private Integer pageIndex;
 
     @Schema(name = "pageSize", description = "每页大小")
     private Integer pageSize;

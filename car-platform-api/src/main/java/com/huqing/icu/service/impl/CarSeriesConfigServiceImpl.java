@@ -108,7 +108,7 @@ public class CarSeriesConfigServiceImpl implements ICarSeriesConfigService {
      */
     @Override
     public PagingDto<CarSeriesConfig> queryList(CarSeriesConfigListQueryReq queryReq) {
-        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageNo(), queryReq.getPageSize());
+        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageIndex(), queryReq.getPageSize());
         Integer count = carSeriesConfigMapper.getNumByCondition(queryReq.getBrandId(), queryReq.getSeriesName());
         if (count == 0) {
             return new PagingDto<>(Collections.emptyList(), 0, 0);
