@@ -94,9 +94,11 @@ public class CarSeriesConfigServiceImpl implements ICarSeriesConfigService {
     @Override
     public Integer updateStatus(Long id) {
         CarSeriesConfig carSeriesConfig = carSeriesConfigMapper.selectById(id);
+        if (carSeriesConfig == null) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "车系不存在，请检查");
+        }
         Integer newStatus = OpenStatusEnum.getOppositeCode(carSeriesConfig.getStatus());
-        carSeriesConfig.setStatus(newStatus);
-        carSeriesConfigMapper.updateById(carSeriesConfig);
+        carSeriesConfigMapper.updateStatus(id, newStatus);
         return 1;
     }
 

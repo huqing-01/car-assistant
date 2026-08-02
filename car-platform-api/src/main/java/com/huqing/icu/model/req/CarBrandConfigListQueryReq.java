@@ -16,4 +16,7 @@ public class CarBrandConfigListQueryReq extends PageReq {
 
     @Schema(description = "品牌名称")
     private String brandName;
+
+    @Schema(description = "父级品牌id，0表示一级品牌")
+    private Long parentId;
 }

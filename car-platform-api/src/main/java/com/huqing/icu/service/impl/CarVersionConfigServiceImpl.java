@@ -93,9 +93,11 @@ public class CarVersionConfigServiceImpl implements ICarVersionConfigService {
     @Override
     public Integer updateStatus(Long id) {
         CarVersionConfig carVersionConfig = carVersionConfigMapper.selectById(id);
+        if (carVersionConfig == null) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "版本不存在，请检查");
+        }
         Integer newStatus = OpenStatusEnum.getOppositeCode(carVersionConfig.getStatus());
-        carVersionConfig.setStatus(newStatus);
-        carVersionConfigMapper.updateById(carVersionConfig);
+        carVersionConfigMapper.updateStatus(id, newStatus);
         return 1;
     }
 
@@ -108,12 +110,12 @@ public class CarVersionConfigServiceImpl implements ICarVersionConfigService {
     @Override
     public PagingDto<CarVersionConfig> queryList(CarVersionConfigListQueryReq queryReq) {
 
-        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageNo(), queryReq.getPageSize());
-        Integer count = carVersionConfigMapper.getNumByCondition(queryReq.getYearId(), queryReq.getVersionName());
+        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageIndex(), queryReq.getPageSize());
+        Integer count = carVersionConfigMapper.getNumByCondition(queryReq.getYearId(), queryReq.getVersionName(), queryReq.getEnergyType());
         if (count == 0) {
             return new PagingDto<>(Collections.emptyList(), 0, 0);
         }
-        List<CarYearConfig> configList = carVersionConfigMapper.selectByCondition(queryReq.getYearId(), queryReq.getVersionName(), startIndex, queryReq.getPageSize());
+        List<CarVersionConfig> configList = carVersionConfigMapper.selectByCondition(queryReq.getYearId(), queryReq.getVersionName(), queryReq.getEnergyType(), startIndex, queryReq.getPageSize());
         return new PagingDto<>(configList, PageUtils.getTotalPage(count, queryReq.getPageSize()), count);
     }
 }

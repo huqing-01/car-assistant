@@ -80,7 +80,7 @@ public class CarYearConfigServiceImpl implements ICarYearConfigService {
             if (num > 0) {
                 throw new BusinessException(BusinessResponseCodeEnum.DATA_HAS_EXIST.getCode(), "已有 " + num + " 辆车关联了 " + carYearConfig.getYear() + " 不能删除");
             }
-            carSeriesConfigMapper.deleteById(id);
+            carYearConfigMapper.deleteById(id);
         }
         return 1;
     }
@@ -95,9 +95,11 @@ public class CarYearConfigServiceImpl implements ICarYearConfigService {
     @Override
     public Integer updateStatus(Long id) {
         CarYearConfig carYearConfig = carYearConfigMapper.selectById(id);
+        if (carYearConfig == null) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "年款不存在，请检查");
+        }
         Integer newStatus = OpenStatusEnum.getOppositeCode(carYearConfig.getStatus());
-        carYearConfig.setStatus(newStatus);
-        carYearConfigMapper.updateById(carYearConfig);
+        carYearConfigMapper.updateStatus(id, newStatus);
         return 1;
     }
 
@@ -109,7 +111,7 @@ public class CarYearConfigServiceImpl implements ICarYearConfigService {
      */
     @Override
     public PagingDto<CarYearConfig> queryList(CarYearConfigListQueryReq queryReq) {
-        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageNo(), queryReq.getPageSize());
+        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageIndex(), queryReq.getPageSize());
         Integer count = carYearConfigMapper.getNumByCondition(queryReq.getSeriesId(), queryReq.getYear());
         if (count == 0) {
             return new PagingDto<>(Collections.emptyList(), 0, 0);

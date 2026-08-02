@@ -11,4 +11,6 @@ public interface CarYearConfigMapper extends BaseMapper<CarYearConfig> {
     Integer getNumByCondition(@Param("seriesId") Long seriesId, @Param("year") Integer year);
 
     List<CarYearConfig> selectByCondition(@Param("seriesId") Long seriesId, @Param("year") Integer year, @Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+
+    Integer updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

@@ -19,5 +19,5 @@ public class CarSeriesConfigSaveReq {
     private Long brandId;
 
     @Schema(name = "seriesName", description = "车系名称")
-    private Long seriesName;
+    private String seriesName;
 }

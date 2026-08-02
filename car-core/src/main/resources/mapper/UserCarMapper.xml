@@ -10,6 +10,16 @@
           AND is_deleted = 0
     </select>
 
+    <select id="selectNumByBrandIds" resultType="integer">
+        SELECT COUNT(1)
+        FROM user_car
+        WHERE is_deleted = 0
+          AND brand_id IN
+        <foreach collection="brandIdList" item="brandId" open="(" separator="," close=")">
+            #{brandId}
+        </foreach>
+    </select>
+
     <select id="selectNumBySeriesId" parameterType="long" resultType="integer">
         SELECT COUNT(1)
         FROM user_car

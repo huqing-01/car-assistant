@@ -3,28 +3,51 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.huqing.icu.mapper.CarBrandConfigMapper">
 
-    <select id="getNumByCondition" parameterType="string"
-            resultType="integer">
+    <select id="getNumByCondition" resultType="integer">
         SELECT COUNT(1) FROM car_brand_config
         <where>
             is_deleted = 0
             <if test="brandName != null and brandName != ''">
                 AND brand_name LIKE CONCAT('%', #{brandName}, '%')
             </if>
+            <if test="parentId != null">
+                AND parent_id = #{parentId}
+            </if>
         </where>
     </select>
 
     <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarBrandConfig">
-        SELECT * FROM car_brand_config
+        SELECT
+            b.*,
+            p.brand_name AS parent_brand_name
+        FROM car_brand_config b
+        LEFT JOIN car_brand_config p ON b.parent_id = p.id AND p.is_deleted = 0
         <where>
-            is_deleted = 0
+            b.is_deleted = 0
             <if test="brandName != null and brandName != ''">
-                AND brand_name LIKE CONCAT('%', #{brandName}, '%')
+                AND b.brand_name LIKE CONCAT('%', #{brandName}, '%')
+            </if>
+            <if test="parentId != null">
+                AND b.parent_id = #{parentId}
             </if>
         </where>
         <if test="startIndex != null and pageSize != null">
             LIMIT #{startIndex}, #{pageSize}
         </if>
     </select>
+
+    <select id="selectChildIdsByParentId" resultType="long">
+        SELECT id
+        FROM car_brand_config
+        WHERE is_deleted = 0
+          AND parent_id = #{parentId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE car_brand_config
+        SET status = #{status}
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
 
 </mapper>

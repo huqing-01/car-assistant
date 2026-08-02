@@ -1,5 +1,6 @@
 package com.huqing.icu.model.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -18,7 +19,7 @@ import java.sql.Timestamp;
 public class CarPremiumRecord {
 
     @Schema(name = "id", description = "主键id")
-    @TableId
+    @TableId(type = IdType.AUTO)
     private Long id;
 
     @Schema(name = "userId", description = "用户ID")

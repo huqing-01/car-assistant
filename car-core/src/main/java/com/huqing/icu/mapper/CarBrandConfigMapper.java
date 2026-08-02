@@ -8,7 +8,11 @@ import java.util.List;
 
 public interface CarBrandConfigMapper extends BaseMapper<CarBrandConfig> {
 
-    Integer getNumByCondition(@Param("brandName") String brandName);
+    Integer getNumByCondition(@Param("brandName") String brandName, @Param("parentId") Long parentId);
 
-    List<CarBrandConfig> selectByCondition(@Param("brandName") String brandName, @Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+    List<CarBrandConfig> selectByCondition(@Param("brandName") String brandName, @Param("parentId") Long parentId, @Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+
+    List<Long> selectChildIdsByParentId(@Param("parentId") Long parentId);
+
+    Integer updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

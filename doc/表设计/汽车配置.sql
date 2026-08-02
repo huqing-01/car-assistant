@@ -1,14 +1,16 @@
 CREATE TABLE `car_brand_config`
 (
     `id`          bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键id',
+    `parent_id`   bigint(20) DEFAULT 0 COMMENT '父级品牌id，0表示一级品牌',
     `brand_name`  varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT '' COMMENT '品牌名称',
     `status`      tinyint(1) DEFAULT 0 COMMENT '总开关 0-关闭 1-启用',
     `is_deleted`  tinyint(1) DEFAULT 0 COMMENT '是否删除 0-否 1-是',
     `create_by`   bigint(20) NOT NULL COMMENT '创建人id',
-    `update_by`   bigint(20) NOT NULL COMMENT '修改人id',
+    `update_by`   bigint(20) DEFAULT NULL COMMENT '修改人id',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (`id`),
+    INDEX         `idx_parent_id` (`parent_id`)
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_bin COMMENT = '汽车品牌配置';
 
 CREATE TABLE `car_series_config`
@@ -19,7 +21,7 @@ CREATE TABLE `car_series_config`
     `status`      tinyint(1) DEFAULT 0 COMMENT '总开关 0-关闭 1-启用',
     `is_deleted`  tinyint(1) DEFAULT 0 COMMENT '是否删除 0-否 1-是',
     `create_by`   bigint(20) NOT NULL COMMENT '创建人id',
-    `update_by`   bigint(20) NOT NULL COMMENT '修改人id',
+    `update_by`   bigint(20) DEFAULT NULL COMMENT '修改人id',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),
@@ -34,7 +36,7 @@ CREATE TABLE `car_year_config`
     `status`      tinyint(1) DEFAULT 0 COMMENT '总开关 0-关闭 1-启用',
     `is_deleted`  tinyint(1) DEFAULT 0 COMMENT '是否删除 0-否 1-是',
     `create_by`   bigint(20) NOT NULL COMMENT '创建人id',
-    `update_by`   bigint(20) NOT NULL COMMENT '修改人id',
+    `update_by`   bigint(20) DEFAULT NULL COMMENT '修改人id',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),
@@ -52,7 +54,7 @@ CREATE TABLE `car_version_config`
     `status`           tinyint(1) DEFAULT 0 COMMENT '总开关 0-关闭 1-启用',
     `is_deleted`       tinyint(1) DEFAULT 0 COMMENT '是否删除 0-否 1-是',
     `create_by`        bigint(20) NOT NULL COMMENT '创建人id',
-    `update_by`        bigint(20) NOT NULL COMMENT '修改人id',
+    `update_by`        bigint(20) DEFAULT NULL COMMENT '修改人id',
     `create_time`      timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time`      timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),
@@ -68,7 +70,7 @@ CREATE TABLE `car_version_color_config`
     `status`      tinyint(1) DEFAULT 0 COMMENT '总开关 0-关闭 1-启用',
     `is_deleted`  tinyint(1) DEFAULT 0 COMMENT '是否删除 0-否 1-是',
     `create_by`   bigint(20) NOT NULL COMMENT '创建人id',
-    `update_by`   bigint(20) NOT NULL COMMENT '修改人id',
+    `update_by`   bigint(20) DEFAULT NULL COMMENT '修改人id',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
     PRIMARY KEY (`id`),

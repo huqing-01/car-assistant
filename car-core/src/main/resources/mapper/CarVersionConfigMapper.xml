@@ -7,30 +7,52 @@
         SELECT COUNT(1) FROM car_version_config
         <where>
             is_deleted = 0
-            <if test="yearId != null and yearId != ''">
-                AND series_id = #{seriesId}
+            <if test="yearId != null">
+                AND year_id = #{yearId}
             </if>
             <if test="versionName != null and versionName != ''">
-                AND version_name = #{versionName}
+                AND version_name LIKE CONCAT('%', #{versionName}, '%')
+            </if>
+            <if test="energyType != null and energyType != ''">
+                AND energy_type = #{energyType}
             </if>
         </where>
     </select>
 
-    <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarYearConfig">
-        SELECT * FROM car_brand_config
+    <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarVersionConfig">
+        SELECT
+            v.*,
+            y.series_id AS series_id,
+            y.year AS year,
+            s.brand_id AS brand_id,
+            s.series_name AS series_name,
+            b.brand_name AS brand_name
+        FROM car_version_config v
+        LEFT JOIN car_year_config y ON v.year_id = y.id AND y.is_deleted = 0
+        LEFT JOIN car_series_config s ON y.series_id = s.id AND s.is_deleted = 0
+        LEFT JOIN car_brand_config b ON s.brand_id = b.id AND b.is_deleted = 0
         <where>
-            is_deleted = 0
-            is_deleted = 0
-            <if test="yearId != null and yearId != ''">
-                AND series_id = #{seriesId}
+            v.is_deleted = 0
+            <if test="yearId != null">
+                AND v.year_id = #{yearId}
             </if>
             <if test="versionName != null and versionName != ''">
-                AND version_name = #{versionName}
+                AND v.version_name LIKE CONCAT('%', #{versionName}, '%')
+            </if>
+            <if test="energyType != null and energyType != ''">
+                AND v.energy_type = #{energyType}
             </if>
         </where>
         <if test="startIndex != null and pageSize != null">
             LIMIT #{startIndex}, #{pageSize}
         </if>
     </select>
+
+    <update id="updateStatus">
+        UPDATE car_version_config
+        SET status = #{status}
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
 
 </mapper>

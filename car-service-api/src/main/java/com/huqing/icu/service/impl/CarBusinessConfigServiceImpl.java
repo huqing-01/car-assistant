@@ -32,7 +32,7 @@ public class CarBusinessConfigServiceImpl implements ICarBusinessConfigService {
     @Override
     public PagingDto<CarBusinessConfig> queryList(String configType) {
         CarBusinessConfigQueryDto queryDto = new CarBusinessConfigQueryDto();
-        Integer startIndex = PageUtils.getPageStartIndex(queryDto.getCurrentPage(), queryDto.getPageSize());
+        Integer startIndex = PageUtils.getPageStartIndex(queryDto.getPageIndex(), queryDto.getPageSize());
         queryDto.setStartIndex(startIndex);
         queryDto.setConfigType(configType);
 

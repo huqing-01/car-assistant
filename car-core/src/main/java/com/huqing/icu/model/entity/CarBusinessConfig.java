@@ -1,5 +1,6 @@
 package com.huqing.icu.model.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -19,7 +20,7 @@ import java.sql.Timestamp;
 public class CarBusinessConfig {
 
     @Schema(name = "id", description = "主键id")
-    @TableId
+    @TableId(type = IdType.AUTO)
     private Long id;
 
     @Schema(name = "configType", description = "配置类型：maintain(保养项目)、charge_platform(充电平台)、expense_type(费用类型)")

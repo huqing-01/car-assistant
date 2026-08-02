@@ -16,7 +16,13 @@ public class CarBrandConfigSaveReq {
     @Schema(name = "id", description = "主键ID")
     private Long id;
 
+    @Schema(name = "parentId", description = "父级品牌id，0表示一级品牌")
+    private Long parentId;
+
     @NotBlank
     @Schema(name = "brandName", description = "品牌名称")
     private String brandName;
+
+    @Schema(name = "userId", description = "用户ID")
+    private Long userId;
 }

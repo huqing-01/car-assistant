@@ -11,7 +11,6 @@ import com.huqing.icu.mapper.CarVersionConfigMapper;
 import com.huqing.icu.mapper.UserCarMapper;
 import com.huqing.icu.model.entity.CarVersionColorConfig;
 import com.huqing.icu.model.entity.CarVersionConfig;
-import com.huqing.icu.model.entity.CarYearConfig;
 import com.huqing.icu.model.req.CarVersionColorConfigListQueryReq;
 import com.huqing.icu.model.req.CarVersionColorConfigSaveReq;
 import com.huqing.icu.service.ICarVersionColorConfigService;
@@ -94,9 +93,11 @@ public class CarVersionColorConfigServiceImpl implements ICarVersionColorConfigS
     @Override
     public Integer updateStatus(Long id) {
         CarVersionColorConfig config = carVersionColorConfigMapper.selectById(id);
+        if (config == null) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "颜色不存在，请检查");
+        }
         Integer newStatus = OpenStatusEnum.getOppositeCode(config.getStatus());
-        config.setStatus(newStatus);
-        carVersionColorConfigMapper.updateById(config);
+        carVersionColorConfigMapper.updateStatus(id, newStatus);
         return 1;
     }
 
@@ -109,12 +110,12 @@ public class CarVersionColorConfigServiceImpl implements ICarVersionColorConfigS
     @Override
     public PagingDto<CarVersionColorConfig> queryList(CarVersionColorConfigListQueryReq queryReq) {
 
-        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageNo(), queryReq.getPageSize());
+        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageIndex(), queryReq.getPageSize());
         Integer count = carVersionColorConfigMapper.getNumByCondition(queryReq.getVersionId(), queryReq.getColorName());
         if (count == 0) {
             return new PagingDto<>(Collections.emptyList(), 0, 0);
         }
-        List<CarYearConfig> configList = carVersionConfigMapper.selectByCondition(queryReq.getVersionId(), queryReq.getColorName(), startIndex, queryReq.getPageSize());
+        List<CarVersionColorConfig> configList = carVersionColorConfigMapper.selectByCondition(queryReq.getVersionId(), queryReq.getColorName(), startIndex, queryReq.getPageSize());
         return new PagingDto<>(configList, PageUtils.getTotalPage(count, queryReq.getPageSize()), count);
     }
 }

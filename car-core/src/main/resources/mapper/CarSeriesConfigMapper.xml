@@ -8,8 +8,8 @@
         SELECT COUNT(1) FROM car_series_config
         <where>
             is_deleted = 0
-            <if test="brandId != null and brandId != ''">
-                AND brand_id LIKE CONCAT('%', #{brandId}, '%')
+            <if test="brandId != null">
+                AND brand_id = #{brandId}
             </if>
             <if test="seriesName != null and seriesName != ''">
                 AND series_name LIKE CONCAT('%', #{seriesName}, '%')
@@ -18,19 +18,30 @@
     </select>
 
     <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarSeriesConfig">
-        SELECT * FROM car_brand_config
+        SELECT
+            s.*,
+            b.brand_name AS brand_name
+        FROM car_series_config s
+        LEFT JOIN car_brand_config b ON s.brand_id = b.id AND b.is_deleted = 0
         <where>
-            is_deleted = 0
-            <if test="brandId != null and brandId != ''">
-                AND brand_id LIKE CONCAT('%', #{brandId}, '%')
+            s.is_deleted = 0
+            <if test="brandId != null">
+                AND s.brand_id = #{brandId}
             </if>
             <if test="seriesName != null and seriesName != ''">
-                AND series_name LIKE CONCAT('%', #{seriesName}, '%')
+                AND s.series_name LIKE CONCAT('%', #{seriesName}, '%')
             </if>
         </where>
         <if test="startIndex != null and pageSize != null">
             LIMIT #{startIndex}, #{pageSize}
         </if>
     </select>
+
+    <update id="updateStatus">
+        UPDATE car_series_config
+        SET status = #{status}
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
 
 </mapper>

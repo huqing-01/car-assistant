@@ -11,4 +11,6 @@ public interface CarSeriesConfigMapper extends BaseMapper<CarSeriesConfig> {
     Integer getNumByCondition(@Param("brandId") Long brandId, @Param("seriesName") String seriesName);
 
     List<CarSeriesConfig> selectByCondition(@Param("brandId") Long brandId, @Param("seriesName") String seriesName, @Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+
+    Integer updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

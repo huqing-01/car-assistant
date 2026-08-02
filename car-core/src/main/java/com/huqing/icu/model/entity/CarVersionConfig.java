@@ -1,5 +1,7 @@
 package com.huqing.icu.model.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -20,7 +22,7 @@ import java.sql.Timestamp;
 public class CarVersionConfig {
 
     @Schema(name = "id", description = "主键id")
-    @TableId
+    @TableId(type = IdType.AUTO)
     private Long id;
 
     @Schema(name = "yearId", description = "年款id")
@@ -37,6 +39,26 @@ public class CarVersionConfig {
 
     @Schema(name = "totalRange", description = "总续航")
     private Integer totalRange;
+
+    @TableField(exist = false)
+    @Schema(name = "brandId", description = "品牌id")
+    private Long brandId;
+
+    @TableField(exist = false)
+    @Schema(name = "brandName", description = "品牌名称")
+    private String brandName;
+
+    @TableField(exist = false)
+    @Schema(name = "seriesId", description = "车系id")
+    private Long seriesId;
+
+    @TableField(exist = false)
+    @Schema(name = "seriesName", description = "车系名称")
+    private String seriesName;
+
+    @TableField(exist = false)
+    @Schema(name = "year", description = "年款")
+    private Integer year;
 
     /**
      * @see OpenStatusEnum

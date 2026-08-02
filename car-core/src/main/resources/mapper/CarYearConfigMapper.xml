@@ -7,29 +7,43 @@
         SELECT COUNT(1) FROM car_year_config
         <where>
             is_deleted = 0
-            <if test="seriesId != null and seriesId != ''">
+            <if test="seriesId != null">
                 AND series_id = #{seriesId}
             </if>
-            <if test="year != null and year != ''">
+            <if test="year != null">
                 AND year = #{year}
             </if>
         </where>
     </select>
 
     <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarYearConfig">
-        SELECT * FROM car_brand_config
+        SELECT
+            y.*,
+            s.brand_id AS brand_id,
+            s.series_name AS series_name,
+            b.brand_name AS brand_name
+        FROM car_year_config y
+        LEFT JOIN car_series_config s ON y.series_id = s.id AND s.is_deleted = 0
+        LEFT JOIN car_brand_config b ON s.brand_id = b.id AND b.is_deleted = 0
         <where>
-            is_deleted = 0
-            <if test="seriesId != null and seriesId != ''">
-                AND series_id = #{seriesId}
+            y.is_deleted = 0
+            <if test="seriesId != null">
+                AND y.series_id = #{seriesId}
             </if>
-            <if test="year != null and year != ''">
-                AND year = #{year}
+            <if test="year != null">
+                AND y.year = #{year}
             </if>
         </where>
         <if test="startIndex != null and pageSize != null">
             LIMIT #{startIndex}, #{pageSize}
         </if>
     </select>
+
+    <update id="updateStatus">
+        UPDATE car_year_config
+        SET status = #{status}
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
 
 </mapper>

@@ -12,4 +12,6 @@ public interface CarVersionColorConfigMapper extends BaseMapper<CarVersionColorC
     Integer getNumByCondition(@Param("versionId") Long versionId, @Param("colorName") String colorName);
 
     List<CarVersionColorConfig> selectByCondition(@Param("versionId") Long versionId, @Param("colorName") String colorName, @Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+
+    Integer updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

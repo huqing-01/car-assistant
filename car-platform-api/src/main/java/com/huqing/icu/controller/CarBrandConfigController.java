@@ -34,6 +34,8 @@ public class CarBrandConfigController {
     @Operation(summary = "新增或修改")
     @PostMapping(value = "/save", produces = "application/json")
     public R<Integer> save(@Valid @RequestBody CarBrandConfigSaveReq saveReq, HttpServletRequest request) {
+        Long userId = 9600L;
+        saveReq.setUserId(userId);
         return R.ok(iCarBrandConfigService.save(saveReq));
     }
 

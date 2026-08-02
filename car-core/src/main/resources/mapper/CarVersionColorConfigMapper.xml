@@ -4,10 +4,10 @@
 <mapper namespace="com.huqing.icu.mapper.CarVersionColorConfigMapper">
 
     <select id="getNumByCondition" resultType="integer">
-        SELECT COUNT(1) FROM car_version_config
+        SELECT COUNT(1) FROM car_version_color_config
         <where>
             is_deleted = 0
-            <if test="versionId != null and versionId != ''">
+            <if test="versionId != null">
                 AND version_id = #{versionId}
             </if>
             <if test="colorName != null and colorName != ''">
@@ -17,19 +17,39 @@
     </select>
 
     <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarVersionColorConfig">
-        SELECT * FROM car_brand_config
+        SELECT
+            c.*,
+            v.year_id AS year_id,
+            v.version_name AS version_name,
+            y.series_id AS series_id,
+            y.year AS year,
+            s.brand_id AS brand_id,
+            s.series_name AS series_name,
+            b.brand_name AS brand_name
+        FROM car_version_color_config c
+        LEFT JOIN car_version_config v ON c.version_id = v.id AND v.is_deleted = 0
+        LEFT JOIN car_year_config y ON v.year_id = y.id AND y.is_deleted = 0
+        LEFT JOIN car_series_config s ON y.series_id = s.id AND s.is_deleted = 0
+        LEFT JOIN car_brand_config b ON s.brand_id = b.id AND b.is_deleted = 0
         <where>
-            is_deleted = 0
-            <if test="versionId != null and versionId != ''">
-                AND version_id = #{versionId}
+            c.is_deleted = 0
+            <if test="versionId != null">
+                AND c.version_id = #{versionId}
             </if>
             <if test="colorName != null and colorName != ''">
-                AND color_name LIKE CONCAT('%', #{colorName}, '%')
+                AND c.color_name LIKE CONCAT('%', #{colorName}, '%')
             </if>
         </where>
         <if test="startIndex != null and pageSize != null">
             LIMIT #{startIndex}, #{pageSize}
         </if>
     </select>
+
+    <update id="updateStatus">
+        UPDATE car_version_color_config
+        SET status = #{status}
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
 
 </mapper>

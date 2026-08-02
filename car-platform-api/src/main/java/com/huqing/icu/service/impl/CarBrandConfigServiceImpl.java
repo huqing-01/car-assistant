@@ -13,9 +13,11 @@ import com.huqing.icu.model.req.CarBrandConfigListQueryReq;
 import com.huqing.icu.model.req.CarBrandConfigSaveReq;
 import com.huqing.icu.service.ICarBrandConfigService;
 import jakarta.annotation.Resource;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -42,7 +44,21 @@ public class CarBrandConfigServiceImpl implements ICarBrandConfigService {
     @Override
     public Integer save(CarBrandConfigSaveReq saveReq) {
         CarBrandConfig carBrandConfig = CopyUtils.copy(saveReq, CarBrandConfig.class);
+        Long parentId = saveReq.getParentId();
+
+        // 如果父id不为空
+        if (parentId != null && parentId != 0) {
+            if (saveReq.getId() != null && parentId.equals(saveReq.getId())) {
+                throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "父级品牌不能选择自己");
+            }
+            CarBrandConfig parentBrandConfig = carBrandConfigMapper.selectById(parentId);
+            if (parentBrandConfig == null) {
+                throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "父级品牌不存在，请检查");
+            }
+        }
+
         if (carBrandConfig.getId() == null) {
+            carBrandConfig.setCreateBy(saveReq.getUserId());
             carBrandConfigMapper.insert(carBrandConfig);
         } else {
             carBrandConfigMapper.updateById(carBrandConfig);
@@ -59,16 +75,29 @@ public class CarBrandConfigServiceImpl implements ICarBrandConfigService {
     @Transactional(rollbackFor = Exception.class)
     @Override
     public Integer delete(List<Long> idList) {
-
-        // 先得查看有没有用户的汽车绑定了这个品牌，如果绑定了，则不能随便删
+        List<Long> deleteIdList = new ArrayList<>();
         for (Long id : idList) {
             CarBrandConfig carBrandConfig = carBrandConfigMapper.selectById(id);
-            Integer num = userCarMapper.selectNumByBrandId(id);
-            if (num > 0) {
-                throw new BusinessException(BusinessResponseCodeEnum.DATA_HAS_EXIST.getCode(), "已有 " + num + " 辆车关联了 " + carBrandConfig.getBrandName() + " 不能删除");
+            if (carBrandConfig == null) {
+                throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "品牌不存在，请检查");
             }
-            carBrandConfigMapper.deleteById(id);
+            deleteIdList.add(id);
+
+            // 如果父id不为0，则说明它是父品牌，需要查询有哪些子品牌
+            if (0 != carBrandConfig.getParentId()) {
+                List<Long> childIdList = carBrandConfigMapper.selectChildIdsByParentId(id);
+                if (CollectionUtils.isNotEmpty(childIdList)) {
+                    deleteIdList.addAll(carBrandConfigMapper.selectChildIdsByParentId(id));
+                }
+            }
         }
+
+        Integer num = userCarMapper.selectNumByBrandIds(deleteIdList);
+        if (num > 0) {
+            throw new BusinessException(BusinessResponseCodeEnum.DATA_HAS_EXIST.getCode(), "已有 " + num + " 辆车关联了该品牌或子品牌，不能删除");
+        }
+
+        carBrandConfigMapper.deleteBatchIds(deleteIdList);
         return 1;
     }
 
@@ -82,9 +111,11 @@ public class CarBrandConfigServiceImpl implements ICarBrandConfigService {
     @Override
     public Integer updateStatus(Long id) {
         CarBrandConfig carBrandConfig = carBrandConfigMapper.selectById(id);
+        if (carBrandConfig == null) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), "品牌不存在，请检查");
+        }
         Integer newStatus = OpenStatusEnum.getOppositeCode(carBrandConfig.getStatus());
-        carBrandConfig.setStatus(newStatus);
-        carBrandConfigMapper.updateById(carBrandConfig);
+        carBrandConfigMapper.updateStatus(id, newStatus);
         return 1;
     }
 
@@ -97,12 +128,12 @@ public class CarBrandConfigServiceImpl implements ICarBrandConfigService {
     @Override
     public PagingDto<CarBrandConfig> queryList(CarBrandConfigListQueryReq queryReq) {
 
-        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageNo(), queryReq.getPageSize());
-        Integer count = carBrandConfigMapper.getNumByCondition(queryReq.getBrandName());
+        Integer startIndex = PageUtils.getPageStartIndex(queryReq.getPageIndex(), queryReq.getPageSize());
+        Integer count = carBrandConfigMapper.getNumByCondition(queryReq.getBrandName(), queryReq.getParentId());
         if (count == 0) {
             return new PagingDto<>(Collections.emptyList(), 0, 0);
         }
-        List<CarBrandConfig> configList = carBrandConfigMapper.selectByCondition(queryReq.getBrandName(), startIndex, queryReq.getPageSize());
+        List<CarBrandConfig> configList = carBrandConfigMapper.selectByCondition(queryReq.getBrandName(), queryReq.getParentId(), startIndex, queryReq.getPageSize());
         return new PagingDto<>(configList, PageUtils.getTotalPage(count, queryReq.getPageSize()), count);
     }
 }
