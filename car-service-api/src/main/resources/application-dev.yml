@@ -1,0 +1,50 @@
+spring:
+  main:
+    allow-circular-references: true
+    allow-bean-definition-overriding: true # 允许覆盖bean定义
+  cache:
+    type: redis # 缓存类型 Redis
+  data:
+    redis:
+      host: 192.192.140.3               # Redis地址
+      port: 6379                        # Redis端口
+      database: 0                       # 选择第几个数据库，默认0，最大15
+      connect-timeout: 5000             # 连接超时时间，默认5s
+      lettuce:
+        pool:
+          max-active: 8                 # 最大活跃数，默认也是8个
+          max-idle: 8                   # 连接池中的最大空闲数，指那些没有被使用，但已创建并保持在连接池中的连接，所以太高会浪费资源
+          min-idle: 0                   # 最小连接空闲数，确保连接池中始终有一定数据量的空闲连接，以便请求来了可以立即使用
+          max-wait: -1ms                # 当连接池达到最大活跃连接数时，客户端等待连接的最大时间，-1表示无限等待
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.192.140.3:36306/thunder?useSSL=false&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: mysql12345678@aB
+
+redis:
+  single:
+    address: 192.192.140.3:6379
+  cluster:
+    address: 192.192.140.3:6379
+  used: single
+  pool:
+    max_total: 300
+    max_id_le: 200
+    min_id_le: 100
+    max_wait_millis: 3000
+    test_on_borrow: true
+    test_on_return: false
+  database: 5  # 只有单机模式下才能配置数据库，集群模式下不行
+  timeout: 5000
+  so_timeout: 5000
+  max_attempts: 5
+  password: 123456@aB
+
+sdk:
+  minio:
+    url: http://192.192.140.3:9001
+    access-key: Pxw5nCLR2NjYHtf1Sq0M
+    secret-key: wQcRZDlBNo7o1Ik4ieeiJHqgwaZbQz7DuUmh9gTb
+    know-bucket-name: ai-report-know
+    common-bucket-name: ai-report-common

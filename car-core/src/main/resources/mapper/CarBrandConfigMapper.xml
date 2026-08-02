@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huqing.icu.mapper.CarBrandConfigMapper">
+
+    <select id="getNumByCondition" parameterType="string"
+            resultType="integer">
+        SELECT COUNT(1) FROM car_brand_config
+        <where>
+            is_deleted = 0
+            <if test="brandName != null and brandName != ''">
+                AND brand_name LIKE CONCAT('%', #{brandName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByCondition" resultType="com.huqing.icu.model.entity.CarBrandConfig">
+        SELECT * FROM car_brand_config
+        <where>
+            is_deleted = 0
+            <if test="brandName != null and brandName != ''">
+                AND brand_name LIKE CONCAT('%', #{brandName}, '%')
+            </if>
+        </where>
+        <if test="startIndex != null and pageSize != null">
+            LIMIT #{startIndex}, #{pageSize}
+        </if>
+    </select>
+
+</mapper>

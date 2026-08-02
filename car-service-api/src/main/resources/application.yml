@@ -1,0 +1,20 @@
+server:
+  port: ${APP_PORT:8040}
+  servlet:
+    # ????????/kxy-model??
+    context-path: /car-service-api
+spring:
+  application:
+    name: car-service-api
+
+  mvc:
+    async:
+      # ??????????
+      request-timeout: 600000 # ?????600000??10??
+
+  profiles:
+    # dev-????  pro-????
+    active: ${ENV_PROFILE:dev}
+#    include:
+#      - auth
+#      - pro

@@ -1,0 +1,22 @@
+server:
+  port: 9001
+  servlet:
+    # ????????/car-platform-api??
+    context-path: /car-platform-api
+spring:
+  application:
+    name: car-platform-api
+
+  data:
+    redis:
+      host: 12.39.108.59  # Redis??
+      port: 6379  # Redis??
+      database: 0 #??????????
+
+    datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://12.39.108.59:36306/ai-report?useSSL=false&useUnicode=true&characterEncoding=utf-8
+      username: root
+      password: mysql12345678@aB
+
+
