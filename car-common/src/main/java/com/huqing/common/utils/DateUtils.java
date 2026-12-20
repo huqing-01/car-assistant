@@ -1,5 +1,8 @@
 package com.huqing.common.utils;
 
+import com.huqing.common.enums.BusinessResponseCodeEnum;
+import com.huqing.common.exceptions.BusinessException;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateFormatUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,6 +12,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -271,6 +275,33 @@ public final class DateUtils {
      */
     public static String localDateToStr(LocalDate localDate, String format) {
         return localDate.format(DateTimeFormatter.ofPattern(format));
+    }
+
+    /**
+     * 校验字符串是否为真实存在的日期（yyyy-MM-dd），如 2026-02-30 视为不合法
+     * 空白字符串视为通过（便于选填字段直接调用）；格式错误或日期不存在时抛出参数不合法异常
+     *
+     * @param dateStr  待校验日期字符串
+     * @param errorMsg 校验失败提示信息（为空时使用默认提示）
+     */
+    public static void validateYyyyMMdd(String dateStr, String errorMsg) {
+        if (StringUtils.isBlank(dateStr)) {
+            return;
+        }
+        try {
+            LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE);
+        } catch (DateTimeParseException e) {
+            throw new BusinessException(BusinessResponseCodeEnum.PARAMETER_INVALID.getCode(), StringUtils.defaultIfBlank(errorMsg, "日期格式不正确，应为YYYY-MM-DD"));
+        }
+    }
+
+    /**
+     * 校验字符串是否为真实存在的日期（yyyy-MM-dd），失败时使用默认提示
+     *
+     * @param dateStr 待校验日期字符串
+     */
+    public static void validateYyyyMMdd(String dateStr) {
+        validateYyyyMMdd(dateStr, null);
     }
 
 }

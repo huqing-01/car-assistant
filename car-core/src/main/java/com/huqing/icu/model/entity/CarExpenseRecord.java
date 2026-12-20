@@ -11,9 +11,9 @@ import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 /**
- * @Description 汽车消费历史
+ * @Description 汽车消费记录表
  * @Author huqing
- * @Date 2026/6/19 20:22
+ * @Date 2026/9/14 10:15
  **/
 @TableName("car_expense_record")
 @Data
@@ -23,29 +23,38 @@ public class CarExpenseRecord {
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    @Schema(name = "useId", description = "用户id")
+    @Schema(name = "userId", description = "用户ID")
     private Long userId;
 
-    @Schema(name = "userCarId", description = "用户汽车id")
-    private Long userCarId;
+    @Schema(name = "carId", description = "汽车ID")
+    private Long carId;
 
-    @Schema(name = "expenseType", description = "费用类型")
-    private String expenseType;
-
-    @Schema(name = "expenseTypeCode", description = "费用类型编号")
-    private String expenseTypeCode;
-
-    @Schema(name = "expenseTypeName", description = "费用类型名称")
-    private String expenseTypeName;
-
-    @Schema(name = "date", description = "消费日期，格式为YYYY-MM-DD")
+    @Schema(name = "date", description = "消费日期")
     private String date;
 
-    @Schema(name = "amount", description = "花了多少钱")
+    @Schema(name = "amount", description = "金额")
     private BigDecimal amount;
 
-    @Schema(name = "couponAmount", description = "优惠券金额")
-    private BigDecimal couponAmount;
+    /**
+     * @see com.huqing.icu.enums.CarExpenseTypeEnum
+     */
+    @Schema(name = "type", description = "消费类型 charge-充电费 fuel-加油费 parking-停车费 highway-高速费 wash-洗车费 maintenance-保养费 insurance-保险费 repair-维修费 violation_fine-违章罚款 modification_parts-改装配件 other-其它")
+    private String type;
+
+    /**
+     * @see com.huqing.icu.enums.CarChargeTypeEnum
+     */
+    @Schema(name = "chargeType", description = "充电类型 quick_charge-快充 slow_charge-慢充 home_charge-家充 flash_charge-闪充 battery_swap-换电")
+    private String chargeType;
+
+    /**
+     * @see com.huqing.icu.enums.CarFuelTypeEnum
+     */
+    @Schema(name = "fuelType", description = "汽油类型 92# 95# 98#")
+    private String fuelType;
+
+    @Schema(name = "unitPrice", description = "单价")
+    private BigDecimal unitPrice;
 
     @Schema(name = "location", description = "消费地点")
     private String location;

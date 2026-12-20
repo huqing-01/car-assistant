@@ -16,7 +16,8 @@ public class JsonUtils {
 
     public static String obj2String(Object object) {
         if (object != null) {
-            return JSON.toJSONString(object, JSONWriter.Feature.WriteClassName);
+            // 不输出 fastjson 的 @type 等类型元信息，保证响应体是干净的标准 JSON
+            return JSON.toJSONString(object);
         }
         return null;
     }

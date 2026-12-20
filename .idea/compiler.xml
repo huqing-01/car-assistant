@@ -7,9 +7,9 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="car-service-api" />
         <module name="car-core" />
         <module name="car-platform-api" />
+        <module name="car-service-api" />
         <module name="car-common" />
       </profile>
     </annotationProcessing>

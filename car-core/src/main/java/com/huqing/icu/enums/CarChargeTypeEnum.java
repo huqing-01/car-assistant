@@ -15,6 +15,10 @@ public enum CarChargeTypeEnum {
     SLOW_CHARGE("slow_charge", "慢充"),
 
     HOME_CHARGE("home_charge", "家充"),
+
+    FLASH_CHARGE("flash_charge", "闪充"),
+
+    BATTERY_SWAP("battery_swap", "换电"),
     ;
 
     private String code;

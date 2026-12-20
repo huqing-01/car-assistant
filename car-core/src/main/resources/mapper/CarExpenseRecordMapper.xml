@@ -10,4 +10,66 @@
           AND user_id = #{userId}
           AND is_deleted = 0
     </select>
+
+    <select id="selectPageByUserId" resultType="com.huqing.icu.model.entity.CarExpenseRecord">
+        SELECT *
+        FROM car_expense_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+        ORDER BY id DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectNumByUserId" resultType="integer">
+        SELECT COUNT(1)
+        FROM car_expense_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="countByUserIdAndCarId" resultType="integer">
+        SELECT COUNT(1)
+        FROM car_expense_record
+        WHERE user_id = #{userId}
+          AND car_id = #{carId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="selectSummary" resultType="com.huqing.icu.model.dto.CarExpenseSummaryDto">
+        SELECT IFNULL(SUM(amount), 0) AS totalAmount,
+               COUNT(1) AS totalCount
+        FROM car_expense_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+        <if test="carId != null">
+            AND car_id = #{carId}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND date &lt; #{endDate}
+        </if>
+    </select>
+
+    <select id="selectTypeStat" resultType="com.huqing.icu.model.dto.CarExpenseTypeStatDto">
+        SELECT type,
+               IFNULL(SUM(amount), 0) AS totalAmount,
+               COUNT(1) AS totalCount
+        FROM car_expense_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+        <if test="carId != null">
+            AND car_id = #{carId}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND date &lt; #{endDate}
+        </if>
+        GROUP BY type
+        ORDER BY totalAmount DESC
+    </select>
+
 </mapper>

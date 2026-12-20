@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="c35dee9f-a1f9-48cb-b1cb-dc95e1e35a17" name="我的服务器">
+        <fileTransfer rootFolder="/data/huqing/neo4j" accessType="SFTP" host="183.3.138.100" port="10022" sshConfigId="685a6ba9-4aa1-423e-bd14-47171b4826de" sshConfig="huq@183.3.138.100:10022 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

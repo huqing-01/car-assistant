@@ -107,6 +107,10 @@ public enum BusinessResponseCodeEnum {
     REPORT_CANT_NOT_SUBMIT(5310062, "报告不能提交"),
     REPORT_CANT_NOT_DELETE(5310063, "报告不能删除"),
     REPORT_CANT_NOT_APPROVE(5310064, "报告不能审核"),
+
+    /********** 微信小程序登录 *************/
+    WECHAT_LOGIN_FAIL(5020009, "微信登录失败，请稍后重试"),
+    WECHAT_CODE_INVALID(5020010, "微信登录凭证无效，请重新登录"),
     ;
 
     /********** 汽车 *************/

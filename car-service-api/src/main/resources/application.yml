@@ -1,7 +1,7 @@
 server:
   port: ${APP_PORT:8040}
   servlet:
-    # ????????/kxy-model??
+    # 上下文路径，客户端接口前缀为 /car-service-api
     context-path: /car-service-api
 spring:
   application:
@@ -9,12 +9,25 @@ spring:
 
   mvc:
     async:
-      # ??????????
-      request-timeout: 600000 # ?????600000??10??
+      # 异步请求超时时间，默认 600000 毫秒（10分钟）
+      request-timeout: 600000
+
+  servlet:
+    multipart:
+      # 单文件上传上限（头像头像接口自身还会限制 2MB）
+      max-file-size: 5MB
+      # 单次请求上传上限
+      max-request-size: 10MB
 
   profiles:
-    # dev-????  pro-????
+    # dev-开发环境  pro-生产环境
     active: ${ENV_PROFILE:dev}
 #    include:
 #      - auth
 #      - pro
+
+# 本地文件上传配置
+app:
+  upload:
+    # 头像图片本地存储目录（相对路径按进程工作目录解析），对外访问 URL 前缀为 /uploads/avatar/
+    avatar-dir: ${APP_UPLOAD_AVATAR_DIR:./uploads/avatar}

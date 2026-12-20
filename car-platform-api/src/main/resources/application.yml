@@ -9,7 +9,7 @@ spring:
 
   data:
     redis:
-      host: 12.39.108.59  # Redis??
+      host: localhost  # Redis??
       port: 6379  # Redis??
       database: 0 #??????????
   datasource:
