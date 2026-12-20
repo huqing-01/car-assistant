@@ -10,13 +10,13 @@ import java.math.BigDecimal;
  * @Author huqing
  * @Date 2026/12/17 22:55
  **/
-@Schema(name = "CarExpenseSummaryVo", description = "消费记录汇总统计返回类")
+@Schema(name = "CarExpenseSummaryResp", description = "消费记录汇总统计返回类")
 @Data
-public class CarExpenseSummaryVo {
+public class CarExpenseSummaryResp {
 
     @Schema(name = "totalAmount", description = "总共花了多少钱")
-    private BigDecimal totalAmount;
+    private BigDecimal totalAmount = BigDecimal.ZERO;
 
     @Schema(name = "totalCount", description = "总共花了多少笔")
-    private Integer totalCount;
+    private Integer totalCount = 0;
 }

@@ -29,4 +29,13 @@ public enum CarChargeTypeEnum {
         this.code = code;
         this.msg = msg;
     }
+
+    public static CarChargeTypeEnum of(String code) {
+        for (CarChargeTypeEnum postTypeEnum : values()) {
+            if (postTypeEnum.code.equals(code)) {
+                return postTypeEnum;
+            }
+        }
+        return null;
+    }
 }

@@ -18,8 +18,7 @@ public interface CarExpenseRecordMapper extends BaseMapper<CarExpenseRecord> {
 
     Integer countByUserIdAndCarId(@Param("userId") Long userId, @Param("carId") Long carId);
 
-    CarExpenseSummaryDto selectSummary(@Param("userId") Long userId, @Param("carId") Long carId,
-                                       @Param("startDate") String startDate, @Param("endDate") String endDate);
+    CarExpenseSummaryDto selectSummary(@Param("userId") Long userId, @Param("carId") Long carId, @Param("startDate") String startDate, @Param("endDate") String endDate);
 
     List<CarExpenseTypeStatDto> selectTypeStat(@Param("userId") Long userId, @Param("carId") Long carId,
                                                @Param("startDate") String startDate, @Param("endDate") String endDate);

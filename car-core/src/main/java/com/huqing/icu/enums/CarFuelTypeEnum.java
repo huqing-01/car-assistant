@@ -25,4 +25,13 @@ public enum CarFuelTypeEnum {
         this.code = code;
         this.msg = msg;
     }
+
+    public static CarFuelTypeEnum of(String code) {
+        for (CarFuelTypeEnum postTypeEnum : values()) {
+            if (postTypeEnum.code.equals(code)) {
+                return postTypeEnum;
+            }
+        }
+        return null;
+    }
 }

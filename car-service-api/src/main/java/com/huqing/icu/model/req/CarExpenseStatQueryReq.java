@@ -12,8 +12,15 @@ import lombok.Data;
 @Data
 public class CarExpenseStatQueryReq {
 
-    @Schema(name = "time", description = "时间，选填：年份如2026，月份如2026-12，不传默认查全部")
-    private String time;
+    // 此字段前端不需要传，后端自行获取
+    @Schema(name = "userId", description = "用户id", hidden = true)
+    private Long userId;
+
+    @Schema(name = "queryStartDate", description = "开始时间")
+    private String queryStartDate;
+
+    @Schema(name = "queryEndDate", description = "结束时间")
+    private String queryEndDate;
 
     @Schema(name = "carId", description = "车辆ID，选填：传了查指定车，不传查该用户全部车")
     private Long carId;

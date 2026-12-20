@@ -7,8 +7,8 @@ import com.huqing.icu.model.req.CarExpenseRecordIdReq;
 import com.huqing.icu.model.req.CarExpenseRecordListQueryReq;
 import com.huqing.icu.model.req.CarExpenseRecordSaveReq;
 import com.huqing.icu.model.req.CarExpenseStatQueryReq;
-import com.huqing.icu.model.vo.CarExpenseSummaryVo;
-import com.huqing.icu.model.vo.CarExpenseTypeStatVo;
+import com.huqing.icu.model.vo.CarExpenseSummaryResp;
+import com.huqing.icu.model.vo.CarExpenseTypeStatResp;
 import com.huqing.icu.service.ICarExpenseRecordService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -35,36 +35,42 @@ public class CarExpenseRecordController extends BaseController {
     @Autowired
     private ICarExpenseRecordService iCarExpenseRecordService;
 
-    @Operation(summary = "新增或修改消费记录（id为空表示新增，不为空表示修改）")
+    @Operation(summary = "新增或修改消费记录")
     @PostMapping(value = "/save", produces = "application/json")
     public R<Integer> save(HttpServletRequest request, @Valid @RequestBody CarExpenseRecordSaveReq saveReq) {
-        return R.ok(iCarExpenseRecordService.save(checkAndGetUserId(request), saveReq));
+        Long userId = checkAndGetUserId(request);
+        saveReq.setUserId(userId);
+        return R.ok(iCarExpenseRecordService.save(saveReq));
     }
 
     @Operation(summary = "分页查询消费记录列表（按id倒序，每页20条）")
     @PostMapping(value = "/query_list", produces = "application/json")
-    public R<PagingDto<CarExpenseRecord>> queryList(HttpServletRequest request,
-                                                    @Valid @RequestBody CarExpenseRecordListQueryReq queryReq) {
-        return R.ok(iCarExpenseRecordService.queryList(checkAndGetUserId(request), queryReq));
+    public R<PagingDto<CarExpenseRecord>> queryList(HttpServletRequest request, @Valid @RequestBody CarExpenseRecordListQueryReq queryReq) {
+        Long userId = checkAndGetUserId(request);
+        queryReq.setUserId(userId);
+        return R.ok(iCarExpenseRecordService.queryList(queryReq));
     }
 
     @Operation(summary = "删除消费记录")
     @PostMapping(value = "/delete", produces = "application/json")
     public R<Integer> delete(HttpServletRequest request, @Valid @RequestBody CarExpenseRecordIdReq idReq) {
-        return R.ok(iCarExpenseRecordService.delete(checkAndGetUserId(request), idReq));
+        Long userId = checkAndGetUserId(request);
+        return R.ok(iCarExpenseRecordService.delete(idReq.getId(), userId));
     }
 
     @Operation(summary = "查询消费总金额及总笔数（time传年份或年月，不传查全部；carId不传查全部车辆）")
     @PostMapping(value = "/query_summary", produces = "application/json")
-    public R<CarExpenseSummaryVo> querySummary(HttpServletRequest request,
-                                               @Valid @RequestBody CarExpenseStatQueryReq queryReq) {
-        return R.ok(iCarExpenseRecordService.querySummary(checkAndGetUserId(request), queryReq));
+    public R<CarExpenseSummaryResp> querySummary(HttpServletRequest request, @Valid @RequestBody CarExpenseStatQueryReq queryReq) {
+        Long userId = checkAndGetUserId(request);
+        queryReq.setUserId(userId);
+        return R.ok(iCarExpenseRecordService.querySummary(queryReq));
     }
 
     @Operation(summary = "按消费类型统计金额、次数及金额占比（time传年份或年月，不传查全部；carId不传查全部车辆）")
     @PostMapping(value = "/query_type_stat", produces = "application/json")
-    public R<List<CarExpenseTypeStatVo>> queryTypeStat(HttpServletRequest request,
-                                                       @Valid @RequestBody CarExpenseStatQueryReq queryReq) {
-        return R.ok(iCarExpenseRecordService.queryTypeStat(checkAndGetUserId(request), queryReq));
+    public R<List<CarExpenseTypeStatResp>> queryTypeStat(HttpServletRequest request, @Valid @RequestBody CarExpenseStatQueryReq queryReq) {
+        Long userId = checkAndGetUserId(request);
+        queryReq.setUserId(userId);
+        return R.ok(iCarExpenseRecordService.queryTypeStat(queryReq));
     }
 }

@@ -19,6 +19,19 @@ public class ParamValidateUtils {
     public static final String ID_NOT_NULL_MSG = "id不能为空！";
 
     /**
+     * 验证参数是否合法
+     *
+     * @param obj
+     * @param msg
+     */
+    public static void validateAvailable(Object obj, String msg) {
+        if (obj == null) {
+            throw new BusinessException(SystemResponseCode.PARAM_VALUE_ILLEGAL.getCode(),
+                    msg == null ? DEFAULT_NOT_NULL_MSG : msg);
+        }
+    }
+
+    /**
      * 验证参数是否为null
      *
      * @param obj 验证的参数

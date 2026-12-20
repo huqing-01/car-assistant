@@ -1,5 +1,6 @@
 package com.huqing.icu.model.vo;
 
+import com.huqing.icu.enums.CarExpenseTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -12,8 +13,11 @@ import java.math.BigDecimal;
  **/
 @Schema(name = "CarExpenseTypeStatVo", description = "按消费类型统计返回类")
 @Data
-public class CarExpenseTypeStatVo {
+public class CarExpenseTypeStatResp {
 
+    /**
+     * @see CarExpenseTypeEnum
+     */
     @Schema(name = "type", description = "消费类型code")
     private String type;
 

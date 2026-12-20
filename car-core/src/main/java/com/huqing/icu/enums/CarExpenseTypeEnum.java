@@ -41,4 +41,22 @@ public enum CarExpenseTypeEnum {
         this.code = code;
         this.msg = msg;
     }
+
+    public static CarExpenseTypeEnum of(String code) {
+        for (CarExpenseTypeEnum postTypeEnum : values()) {
+            if (postTypeEnum.code.equals(code)) {
+                return postTypeEnum;
+            }
+        }
+        return null;
+    }
+
+    public static String getMsgByCode(String code) {
+        for (CarExpenseTypeEnum postTypeEnum : values()) {
+            if (postTypeEnum.code.equals(code)) {
+                return postTypeEnum.getMsg();
+            }
+        }
+        return null;
+    }
 }

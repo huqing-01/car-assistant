@@ -36,11 +36,10 @@
     </select>
 
     <select id="selectSummary" resultType="com.huqing.icu.model.dto.CarExpenseSummaryDto">
-        SELECT IFNULL(SUM(amount), 0) AS totalAmount,
-               COUNT(1) AS totalCount
+        SELECT IFNULL(SUM(amount), 0) AS totalAmount, COUNT(1) AS totalCount
         FROM car_expense_record
         WHERE user_id = #{userId}
-          AND is_deleted = 0
+        AND is_deleted = 0
         <if test="carId != null">
             AND car_id = #{carId}
         </if>
@@ -53,12 +52,10 @@
     </select>
 
     <select id="selectTypeStat" resultType="com.huqing.icu.model.dto.CarExpenseTypeStatDto">
-        SELECT type,
-               IFNULL(SUM(amount), 0) AS totalAmount,
-               COUNT(1) AS totalCount
+        SELECT type, IFNULL(SUM(amount), 0) AS totalAmount, COUNT(1) AS totalCount
         FROM car_expense_record
         WHERE user_id = #{userId}
-          AND is_deleted = 0
+        AND is_deleted = 0
         <if test="carId != null">
             AND car_id = #{carId}
         </if>

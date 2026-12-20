@@ -23,6 +23,10 @@ public class CarExpenseRecordSaveReq {
     @Schema(name = "id", description = "消费记录主键id，新增时不传，修改时必传")
     private Long id;
 
+    // 此字段前端不需要传，后端自行获取
+    @Schema(name = "userId", description = "用户id", hidden = true)
+    private Long userId;
+
     @NotNull(message = "车辆ID不能为空")
     @Schema(name = "carId", description = "汽车ID")
     private Long carId;
