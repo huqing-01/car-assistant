@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huqing.icu.mapper.UserCarInfoMapper">
+
+    <select id="selectByIdAndUserId" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE id = #{id}
+          AND user_id = #{userId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="selectByUserId" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+        ORDER BY is_default DESC, id ASC
+    </select>
+
+    <select id="selectPageByUserId" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+        ORDER BY id DESC
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+
+    <select id="selectNumByUserId" resultType="integer">
+        SELECT COUNT(1)
+        FROM user_car_info
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="selectByUserIdAndName" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE user_id = #{userId}
+        AND name = #{name}
+        AND is_deleted = 0
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+        LIMIT 1
+    </select>
+
+    <select id="selectByUserIdAndLicensePlateNumber" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE user_id = #{userId}
+        AND license_plate_number = #{licensePlateNumber}
+        AND is_deleted = 0
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+        LIMIT 1
+    </select>
+
+    <select id="selectDefaultByUserId" resultType="com.huqing.icu.model.entity.UserCarInfo">
+        SELECT *
+        FROM user_car_info
+        WHERE user_id = #{userId}
+          AND is_default = 1
+          AND is_deleted = 0
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <update id="clearDefaultByUserId">
+        UPDATE user_car_info
+        SET is_default = 0
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+          AND is_default = 1
+    </update>
+
+    <update id="updateIsDefault">
+        UPDATE user_car_info
+        SET is_default = #{isDefault}
+        WHERE id = #{id}
+          AND is_deleted = 0
+          AND is_default != #{isDefault}
+    </update>
+
+</mapper>

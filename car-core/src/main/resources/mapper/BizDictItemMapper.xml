@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huqing.icu.mapper.BizDictItemMapper">
+
+    <select id="getNumByCondition" resultType="integer">
+        SELECT COUNT(1) FROM biz_dict_item
+        <where>
+            is_deleted = 0
+            <if test="itemCode != null and itemCode != ''">
+                AND item_code LIKE CONCAT('%', #{itemCode}, '%')
+            </if>
+            <if test="itemName != null and itemName != ''">
+                AND item_name LIKE CONCAT('%', #{itemName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByCondition" resultType="com.huqing.icu.model.entity.BizDictItem">
+        SELECT * FROM biz_dict_item
+        <where>
+            is_deleted = 0
+            <if test="itemCode != null and itemCode != ''">
+                AND item_code LIKE CONCAT('%', #{itemCode}, '%')
+            </if>
+            <if test="itemName != null and itemName != ''">
+                AND item_name LIKE CONCAT('%', #{itemName}, '%')
+            </if>
+        </where>
+        <if test="startIndex != null and pageSize != null">
+            LIMIT #{startIndex}, #{pageSize}
+        </if>
+    </select>
+
+    <select id="selectByDictCode" parameterType="string" resultType="com.huqing.icu.model.entity.BizDictItem">
+        SELECT *
+        FROM biz_dict_item
+        WHERE is_deleted = 0
+          AND dict_code = #{dictCode}
+        ORDER BY sort
+    </select>
+
+    <select id="selectByDictCodeAndItemCode" resultType="com.huqing.icu.model.entity.BizDictItem">
+        SELECT *
+        FROM biz_dict_item
+        WHERE is_deleted = 0
+          AND dict_code = #{dictCode}
+          AND item_code = #{itemCode} LIMIT 1
+    </select>
+
+</mapper>

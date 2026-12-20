@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>汽车配置 · 车管后台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 16-1.2 2.5M19 16l1.2 2.5M6 16h12l1-5-2-4H7l-2 4 1 5Z"/><path d="M5 14h14M8 17.5h.01M16 17.5h.01"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-.8 4.8L8 20l11.2-11.2a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.8 6.2 4 4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand"><span class="brand-mark"><svg class="icon"><use href="#i-car"/></svg></span><div><strong>车管后台</strong><small>车辆数据管理</small></div></div>
+        <nav class="side-nav" aria-label="后台导航">
+          <p>工作台</p><button class="nav-item" data-nav="overview"><svg class="icon"><use href="#i-grid"/></svg><span>概览</span></button>
+          <p>车辆管理</p><button class="nav-item active" data-nav="vehicle"><svg class="icon"><use href="#i-car"/></svg><span>汽车配置</span></button><button class="nav-item" data-nav="expense"><svg class="icon"><use href="#i-edit"/></svg><span>费用记录</span></button><button class="nav-item" data-nav="maintenance"><svg class="icon"><use href="#i-check"/></svg><span>保养维修</span></button>
+          <p>系统</p><button class="nav-item" data-nav="dictionary"><svg class="icon"><use href="#i-grid"/></svg><span>业务配置</span></button><button class="nav-item" data-nav="permission"><svg class="icon"><use href="#i-grid"/></svg><span>账号与权限</span></button>
+        </nav>
+        <div class="sidebar-user"><span class="sidebar-user-avatar">HQ</span><div><strong>胡庆</strong><small>管理员</small></div></div>
+      </aside>
+
+      <div class="main-shell">
+        <main class="page">
+          <section class="data-card">
+            <div class="card-heading">
+              <div class="card-heading-main"><h1 id="levelTitle">品牌列表</h1><button class="button primary" id="addButton"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span id="addButtonText">新增品牌</span></button></div>
+              <nav id="levelNav" class="level-nav" aria-label="返回上级"></nav>
+            </div>
+            <div class="filter-bar">
+              <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchInput" placeholder="搜索品牌名称" aria-label="搜索当前列表"/></label>
+              <div class="select-dropdown" id="statusFilterDropdown">
+                <button type="button" class="select-trigger" id="statusFilterTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="筛选状态"><span class="select-value"><i class="dot dot--all" aria-hidden="true"></i>全部状态</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul class="select-menu" id="statusFilterMenu" role="listbox" hidden>
+                  <li class="select-option" role="option" tabindex="-1" data-value="all" aria-selected="true"><i class="dot dot--all" aria-hidden="true"></i>全部状态</li>
+                  <li class="select-option" role="option" tabindex="-1" data-value="1" aria-selected="false"><i class="dot dot--on" aria-hidden="true"></i>开启</li>
+                  <li class="select-option" role="option" tabindex="-1" data-value="0" aria-selected="false"><i class="dot dot--off" aria-hidden="true"></i>关闭</li>
+                </ul>
+              </div>
+              <div class="bulk-actions"><span id="selectedCount" hidden></span><button class="button danger-outline" id="bulkDelete" disabled>批量删除</button></div>
+            </div>
+            <div class="table-wrap"><table class="data-table"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+            <div class="card-footer"><label class="page-size">每页<select id="pageSizeSelect" aria-label="每页显示条数"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select>条</label><span id="pageSummary"></span><div class="pagination" id="pagination"></div></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">新增品牌</h2><button class="icon-button" id="closeModal" aria-label="关闭编辑窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <form id="configForm" novalidate>
+        <div id="formFields" class="form-fields"></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="modal-actions"><button class="button secondary" type="button" id="cancelModal">取消</button><button class="button primary" type="submit">保存</button></div>
+      </form>
+    </dialog>
+    <dialog class="modal delete-modal" id="deleteDialog" aria-labelledby="deleteTitle">
+      <div class="modal-head"><h2 id="deleteTitle">删除配置</h2><button class="icon-button" id="closeDelete" aria-label="关闭删除窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="delete-content"><p id="deleteMessage"></p><ul id="deleteItems"></ul><p id="deleteWarning" class="delete-warning"></p></div>
+      <div class="modal-actions"><button class="button secondary" id="cancelDelete">取消</button><button class="button danger" id="confirmDelete">确认删除</button></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"><strong id="toastText"></strong><button id="undoDelete" hidden>撤销删除</button></div>
+    <script src="./model.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
